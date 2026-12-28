@@ -64,14 +64,14 @@ class OCRService {
                 port: 465,
                 secure: true,
                 auth: {
-                    user: 'ocrweb441@gmail.com',
-                    pass: 'rmmj ffqr naah trfx'
+                    user: process.env.GMAIL,
+                    pass: process.env.GMAIL_PASSWORD
                 }
             });
             // const token = await configBiz.jwtTokenEncoded(email);
 
             const mailOptions = {
-                from: 'ocrweb441@gmail.com',
+                from: process.env.GMAIL,
                 to: email,
                 subject: emailConfig.subject,
                 // text: `Click the following link to reset your password: http://localhost:4200/reset-password/${token}`,
@@ -102,7 +102,7 @@ class OCRService {
                     }
                 });
                 let info = transporter.sendMail({
-                    from: "ocrweb441@gmail.com", // sender address
+                    from: process.env.GMAIL,
                     to: user.email, // list of receivers
                     subject: "Verify your otp ✔", // Subject line
                     template: "email",

@@ -8,6 +8,10 @@ const { loggerMiddleware, requestMiddleware, errorHandlingMiddleware, responseMi
 const PORT = process.env.PORT || 8000;
 const app = express();
 
+for (const directory of ['files', 'converted', 'text_files']) {
+    fs.mkdirSync(path.join(__dirname, 'uploads', directory), { recursive: true });
+}
+
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));

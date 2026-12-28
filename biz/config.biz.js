@@ -3,8 +3,7 @@ const ConfigRepo = require("../repositories/config.repo");
 const BaseException = require("../exceptions/base.exception");;
 const md5 = require("md5");
 const jwt = require('jsonwebtoken');
-const fs = require('fs');
-const path = require("path");
+const signingKey = require('../config/signingKey');
 const { OCRService } = require("../services/ocr.service");
 const OCRRepo = require("../repositories/ocr.repository");
 const OCRBiz = require("./ocr.biz");
@@ -209,7 +208,7 @@ class ConfigBiz {
         return new Promise(async (resolve, reject) => {
             try {
                 const expiresHour = 240;
-                const jwtSecretKey = fs.readFileSync(path.resolve('./jwtRSA256.key'), { encoding: 'utf8' });
+                const jwtSecretKey = signingKey();
                 const token = jwt.sign({ exp: Math.floor(Date.now() / 1000) + (expiresHour * 60 * 60), ...data }, jwtSecretKey);
                 resolve(token);
             } catch (error) {
@@ -258,7 +257,7 @@ class ConfigBiz {
     verifyJWTToken(token){
         return new Promise((resolve,reject)=>{
             try {
-                const jwtSecret = fs.readFileSync(path.resolve('./jwtRSA256.key'), { encoding: 'utf-8' });
+                const jwtSecret = signingKey();
                 jwt.verify(token, jwtSecret, (err, decoded) => {
                     if (err) {
                        reject(err);

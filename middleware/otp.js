@@ -7,12 +7,12 @@ async function otp_email(user, res) {
         port: 465,
         secure: true,
         auth: {
-            user: 'ocrweb441@gmail.com',
-            pass: 'rmmj ffqr naah trfx'
+            user: process.env.GMAIL,
+            pass: process.env.GMAIL_PASSWORD
         }
     });
     let info = transporter.sendMail({
-        from: "ocrweb441@gmail.com", // sender address
+        from: process.env.GMAIL,
         to: user.email, // list of receivers
         subject: "Verify your otp ✔", // Subject line
         template: "email",

@@ -1,10 +1,7 @@
 const ConfigBiz = require("./../biz/config.biz");
 const MissingParamException = require("./../exceptions/missing-param.exception");
 const ConfigUserPostRequest = require("./../models/ConfigUserPostRequest")
-const { OCRService } = require("./../services/ocr.service");
 const { SchemaJsonValidator } = require("./../validators");
-const nodemailer = require('nodemailer');
-const { otp_email } = require("../middleware/otp");
 const OCRBiz = require("../biz/ocr.biz");
 
 class ConfigController {
@@ -31,7 +28,6 @@ class ConfigController {
                     //     otp: otp,
                     //     email : req.body.email
                     // }
-                    // otp_email(users);
                     // OTP
                     const schema = new SchemaJsonValidator();
                     await schema.createUser(req.body);
@@ -83,36 +79,6 @@ class ConfigController {
                 }
             })
         app.route('/otp')
-            .get(async (req, res, next) => {
-                try {
-                    const ocrService = new OCRService();
-                    const otp = ocrService.generateOtp();
-                    const transporter = nodemailer.createTransport({
-                        service: 'gmail',
-                        auth: {
-                            user: 'ocrweb441@gmail.com',
-                            pass: 'ocrweb@123'
-                        }
-                    })
-                    var mailOptions = {
-                        from: 'ocrweb441@gmail.com',
-                        to: 'jerryff81@gmail.com',
-                        subject: 'OTP Verification',
-                        text: `Your OTP for verification is: ${otp}`
-                    };
-                    transporter.sendMail(mailOptions, function (error, info) {
-                        if (error) {
-                            console.log("ERRORRRRRR ==>>", error);
-                        } else {
-                            console.log('Email sent: ' + info.response);
-                        }
-                    });
-                    // console.log("Trasport ==>> ", transporter);
-                    res.json({ otp, transporter });
-                } catch (error) {
-                    next(error);
-                }
-            })
             .post(async (req, res, next) => {
                 try {
                     const body = new ConfigUserPostRequest(req.body);
